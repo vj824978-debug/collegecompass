@@ -15,6 +15,7 @@
 <title>CBSE Board PYQs | CollegePIPE</title>
 <meta name="robots" content="noindex">
 <script src="data.js"></script>
+<script src="student.js"></script>
 <style>
 :root{--navy:#0d2347;--pri:#f59e0b;--ink:#101828;--mut:#667085;--line:#e4e7ec;--bg:#e9edf3}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -69,6 +70,7 @@ main{max-width:860px;margin:0 auto;padding:16px 10px 40px}
   $('t1').textContent=ch.name; $('t2').textContent='Class '+book.cls+' · '+book.title+' · '+ch.q+' questions';
   $('back').href='./#class'+book.cls+'-'+book.key;
   try{ localStorage.setItem('cp_board',JSON.stringify({cls:book.cls,subj:book.key})); }catch(e){}
+  const run=()=>{
   const qPages=ch.ans-1, aPages=ch.pages-qPages;
   const page=n=>'<div class="pg" data-n="'+n+'" style="aspect-ratio:1/'+book.ar+'"><div class="ld">Loading page…</div></div>';
   let h='';
@@ -104,6 +106,9 @@ main{max-width:860px;margin:0 auto;padding:16px 10px 40px}
   document.addEventListener('dragstart',e=>e.preventDefault());
   document.addEventListener('keydown',e=>{ const k=(e.key||'').toLowerCase(); if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='p'||k==='u')){ e.preventDefault(); } });
   cpEvt('board_read',{cls:book.cls,subject:book.key,chapter:ch.name});
+  };
+  if(book.cls==10){ $('main').innerHTML='<div class="err">Sign up once (free) to read Class 10 chapters.</div>'; cpStudentGate(run,{back:'./#class10-'+book.key}); }
+  else run();
 })();
 </script>
 <script src="/promo.js" defer></script>
