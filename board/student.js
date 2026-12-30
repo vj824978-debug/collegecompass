@@ -93,18 +93,16 @@
       '<label for="cps-s">Which stream are you interested in after Class 10?</label>'+
       '<select id="cps-s"><option value="">Select stream</option><option>Science</option><option>Commerce</option><option>Arts</option></select>'+
       '<label for="cps-p">Mobile number</label><div class="ph"><span>+91</span><input type="tel" id="cps-p" inputmode="numeric" maxlength="16" autocomplete="tel-national" placeholder="10-digit number"></div>'+
-      '<label class="ck"><input type="checkbox" id="cps-c"><span>I am a student and my parent/guardian is okay with me sharing these details. CollegePIPE may contact me about study help.</span></label>'+
       '<div class="er" id="cps-er2"></div>'+
       '<button class="go" id="cps-go">Start studying →</button>'+
-      '<div class="nt">🔒 Your mobile number is stored encrypted and is never shown publicly or sold.</div>');
+      '<div class="nt">🔒 Your mobile number is stored encrypted and is never shown publicly or sold. By continuing, you confirm your parent/guardian is okay with sharing these details.</div>');
     var go=document.getElementById('cps-go'), er=document.getElementById('cps-er2');
     go.onclick=function(){
       var name=document.getElementById('cps-n').value.trim(), stream=document.getElementById('cps-s').value,
-          phone=cleanPhone(document.getElementById('cps-p').value), ok=document.getElementById('cps-c').checked;
+          phone=cleanPhone(document.getElementById('cps-p').value);
       if(name.length<2){ er.textContent='Please enter your name.'; return; }
       if(!stream){ er.textContent='Please choose a stream.'; return; }
       if(!/^[6-9]\d{9}$/.test(phone)){ er.textContent='Please enter a valid 10-digit Indian mobile number.'; return; }
-      if(!ok){ er.textContent='Please tick the box to continue.'; return; }
       er.textContent=''; go.disabled=true; go.textContent='Saving…';
       var body={action:'register',id_token:tok,name:name,stream:stream,phone:phone,cls:'10',consent:true,page:location.pathname+location.search};
       var done=function(){
