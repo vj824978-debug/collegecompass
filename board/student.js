@@ -70,7 +70,7 @@
   function step1(opt){
     var bg=document.getElementById('cps-bg');
     bg.innerHTML=shell(1,
-      '<ul><li>All chapter-wise PYQs with answers</li><li>Takes 20 seconds · no OTP</li></ul>'+
+      '<ul><li>All chapter-wise PYQs with answers</li><li>Takes just 20 seconds</li></ul>'+
       '<div class="gb" id="cps-g"></div><div class="er" id="cps-er1"></div>'+
       '<div class="nt">We only use your Google name and email. No password is shared with us.</div>'+
       '<button class="x" id="cps-x">'+(opt.back?'← Back to chapters':'Not now')+'</button>');
